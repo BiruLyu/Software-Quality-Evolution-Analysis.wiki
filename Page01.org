@@ -1,0 +1,173 @@
+* JUnit Learning
+* Hibernate Framework
+** What's the different between =merge()= and =saveandupdate()=?
+** Increment Seq
+   #+BEGIN_SRC 
+   @GeneratedValue(strategy = GenerationType.AUTO)
+   #+END_SRC
+** DDL AUTO
+  Although it is quite an old post but as i did some research on the topic so thought of sharing it.
+  *hibernate.hbm2ddl.auto*
+** As per the documentation it can have four valid values:
+  *create | update | validate | create-drop*
+  Following is the explanation of the behaviour shown by these value:
+  - *create* : 
+    create the schema, the data previously present (if there) in the schema is lost
+  - *update* :
+    update the schema with the given values.
+  - *validate*:
+    validate the schema. It makes no change in the DB.
+  - *create-drop*:
+    create the schema with destroying the data previously present(if there). It also drop the database schema when the SessionFactory is closed.
+  Following are the important points worth noting:
+  - In case of *update*, 
+    if schema is not present in the DB then the schema is created.
+  - In case of *validate*, 
+    if schema does not exists in DB, it is not created. Instead, it will throw an error:*Table not found:<table name>*
+  - In case of *create-drop*, 
+    schema is not dropped on closing the session. It drops only on closing the SessionFactory.
+  - In case if i give any value to this property
+    (say abc, instead of above four values discussed above) or it is just left blank. It shows following behaviour:
+  - If schema is not present in the DB:-
+    It creates the schema
+  - If schema is present in the DB:
+    update the schema
+
+** =varchar(255)=  VS =text=
+   Some months have passed, new knowledge aquired, so I'll answer my own question:
+   #+BEGIN_SRC 
+   @Lob
+   @Column
+    final String someString;
+   #+END_SRC
+   yields the most correct result. With the version of =hbm2ddl= I'm using, this will be transformed to the type =text= with =SqlServerDialect=. Since =varchar(max)= is the replacement for =text= in newer versions of SqlServer, hopefully, newer versions of =hbm2ddl= will yield =varchar(max)= instead of `text` for this type of mapping (I'm stuck at a quite dated version of Hibernate at the moment..)
+* TensorFlow 
+** Installing TensorFlow
+   https://www.tensorflow.org/install/index
+   https://penandpants.com/2012/02/24/install-python/
+
+   =easy_install pip=
+
+   #+BEGIN_SRC 
+    $ sudo easy_install --upgrade pip
+    $ sudo easy_install --upgrade six
+   #+END_SRC
+
+   =pip install tensorflow=
+
+   #+BEGIN_QUOTE
+   **OSError:** [Errno 1] Operation not permitted: '/tmp/pip-8ur5Ju-uninstall/System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/numpy-1.8.0rc1-py2.7.egg-info'
+   #+END_QUOTE
+   https://stackoverflow.com/questions/37810228/how-to-pip-install-tensorflow-on-el-capitan
+
+   =sudo easy_install --upgrade numpy=
+
+*** **Run a short TensorFlow program**
+    #+BEGIN_SRC python :results output
+      # Python
+      import tensorflow as tf
+      hello = tf.constant('Hello, TensorFlow!')
+      sess = tf.Session()
+      print(sess.run(hello))
+    #+END_SRC
+
+    #+RESULTS:
+    : Hello, TensorFlow!
+
+** Getting Started with TensorFlow
+   https://www.tensorflow.org/get_started/get_started
+*** Lower level API : TensorFlow Core
+    Two sections of TensorFLow Core programs : 
+    1. Buiding the computational graph
+    2. running the computational graph
+       + *Computational Graph*
+         is a series of TensorFlow operations arranged into graph of nodes.
+	 #+ATTR_ORG: :width 300
+         #+CAPTION: Computational Graph
+         [[/Users/BiruLyu/Documents/Notes/.media/computationalGraph.png]]
+       + *Session* 
+         encapsulates the control and state of the TensorFlow runtime, which is used for running <u>computational graph</u> to evaluate the nodes. 
+       + *placeholder* 
+         is a promise to provide a value later, which is used to accept external inputs.
+       + *Variables* 
+         are used to add trainable parameters to a graph.
+       + *loss function*
+         measures how far apart the current model is from the provided data.
+	  + /linear regression/
+    We guessed the "perfect" values of =W= and =b=, but *the whole point of machine learning is to find the correct model parameters automatically*.
+*** Higher level API : ~tf.estimator~
+    + *tensor* 
+      is central unit of data in TensorFlow, which consists of a set of primitive value shaped into an array of any number of dimensions.
+      + *rank* means the number of tensor's dimensions.
+    + =tf.train= API
+      TensorFlow provides *optimizers* that slowly change each variable in order to minimize the loss function:
+      + *gradient descent* 
+        optimizer modifies each variable according to the magnitude of the derivative of loss with respect to that variable.
+    + =tf.estimator= API
+      - running training loops
+      - running evaluation loops
+      - managing data sets
+    
+* Scikit-learn
+  
+|   |   |   |   |   |
+|---+---+---+---+---|
+|   |   |   |   |   |
+
+
+
+* Delopy JIRA 
+https://openlmis.atlassian.net/wiki/spaces/OP/pages/104726559/Cloud+vs.+Server+for+JIRA+and+Confluence
+
+
+
+https://cloud.google.com/compute/docs/quickstart-linux
+
+
+Sequoia
+Your project ID will be sequoia-180301 
+
+
+https://cloud.google.com/compute/docs/tutorials/basic-webserver-apache
+
+SSH
+Internal IP:
+10.128.0.2
+External IP:
+35.184.136.108
+
+installed the gcloud command-line tool
+
+https://ws4.sinaimg.cn/large/006tNc79gy1fjnhia9x5dj31io0wqqh1.jpg
+#+BEGIN_SRC 
+BiruLyu:local BiruLyu$ source /usr/local/google-cloud-sdk/completion.bash.inc
+BiruLyu:local BiruLyu$ source /usr/local/google-cloud-sdk/path.bash.inc
+#+END_SRC
+
+#+BEGIN_SRC 
+BiruLyu:local BiruLyu$ gcloud init
+Welcome! This command will take you through the configuration of gcloud.
+
+Your current configuration has been set to: [default]
+
+You can skip diagnostics next time by using the following flag:
+  gcloud init --skip-diagnostics
+
+Network diagnostic detects and fixes local network connection issues.
+Checking network connection...done.                                                                                                                                             
+Reachability Check passed.
+Network diagnostic (1/1 checks) passed.
+
+You must log in to continue. Would you like to log in (Y/n)?  Y
+
+Your browser has been opened to visit:
+
+    https://accounts.google.com/o/oauth2/auth?redirect_uri=http%3A%2F%2Flocalhost%3A8085%2F&prompt=select_account&response_type=code&client_id=32555940559.apps.googleusercontent.com&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fappengine.admin+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcompute+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Faccounts.reauth&access_type=offline
+
+
+You are logged in as: [blyu@usc.edu].
+
+This account has no projects.
+
+
+#+END_SRC
